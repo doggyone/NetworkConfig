@@ -126,7 +126,7 @@ proxy-groups:
   - {name: 兜底分流, type: select, proxies: [自动选择, 稳定优选, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Final.png" }
   
 #节点分组
-  - {name: 老狗机场-美国节点, type: url-test, include-all: true, interval: 600, tolerance: 50, filter: '(?i)^\[老狗机场\].*(美|US|States|American)', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/US.png" }
+  - {name: 老狗机场-美国节点, type: url-test, include-all: true, interval: 600, tolerance: 50, filter: '(?i)^\[老狗机场\].*((美|US|States|American).*经济|经济.*(美|US|States|American))', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/US.png" }
   - {name: 普通-美国节点, type: url-test, include-all: true, interval: 600, tolerance: 50,  filter: "美|US|(?i)States|American", exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/US.png" }
   - {name: 香港节点, type: url-test, include-all: true, interval: 600, tolerance: 50,  filter: "港|HK|(?i)Hong", exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/HK.png" }
   - {name: 日本节点, type: url-test, include-all: true, interval: 600, tolerance: 50,  filter: "日|东京|JP|(?i)Japan", exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/JP.png" }
