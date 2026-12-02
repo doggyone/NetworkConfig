@@ -2,12 +2,12 @@
 # @ConfigName        自用配置文件
 # @ConfigSource      Clone_fr_@kris；https://github.com/beishell/msclash/edit/main/MihomoParty.yaml
 # @Author            Customized_by_@doggyone
-# @UpdateTime        2026-11-18 12:02:29 UTC/GMT +8
+# @UpdateTime        2026-12-02 15:55:04 UTC/GMT +8
 # @Function          支持手动选择、自动测速、广告屏蔽、兜底分流、按国家分组节点、策略图标等、增加Adobe分流、增加常见Ai分流、兼容OneDrive与Scene7图床
 # @mihomo-party      https://github.com/mihomo-party-org/mihomo-party/releases
 # @howtouse          主界面添加本配置[覆写]，然后使用内置的[SubStore]添加机场，之后去[订阅管理]，在配置的[编辑信息]中绑定机场订阅，开启系统代理即可使用
 # @Thanks            @blackmatrix7, @Fndroid, @Anti, @Orz-3, @Koolson, @soffchen, @ACL4SSR, @Cats-Team
-# @ConfigVersion     1.0.20
+# @ConfigVersion     1.0.21
 #==========================================
 
 # Mixed Port (兼容 Chrome SOCKS5 WebSocket 握手)
@@ -53,10 +53,6 @@ dns:
     - +.ts.net
     - +.tailscale.com
     - +.tailscale.io
-    - cu.090227.xyz
-    - cf.090227.xyz
-    - ct.090227.xyz
-    - cm.090227.xyz
     - skk.moe
     - +.090227.xyz
     - +.729927.xyz
@@ -85,38 +81,23 @@ dns:
       - https://doh.pub/dns-query
     "+.tccsys.ad":
       - 172.30.190.20
-    "tccsys.ad":
-      - 172.30.190.20
-    "EC2PRDDYNWBVM01.tccsys.ad":
-      - 172.30.190.20
-    "tpd.tccsys.ad":
-      - 172.30.190.20
   # DNS 遵循分流规则路由 (关键：国外 DNS 请求全部走代理节点加密出境)
   respect-rules: true
-  # 备用 DNS 服务器
-  fallback:
-    - tls://8.8.8.8:853
-    - tls://1.0.0.1:853
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
-    ipcidr:
-      - 240.0.0.0/4
 
 proxy-groups:
 #分流分组
   - {name: 自动选择, type: url-test, include-all: true, interval: 300, tolerance: 50, exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Urltest.png" }
   - {name: 稳定优选, type: url-test, include-all: true, interval: 300, tolerance: 50, filter: "(?i)reality|hysteria|tuic|trojan|shadow", exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Speedtest.png" }
-  - {name: 手动切换, type: select, include-all: true, exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Static.png" }
-  - {name: 全球加速, type: select, proxies: [自动选择, 稳定优选, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Global.png" }
-  - {name: 苹果服务, type: select, proxies: [DIRECT, 自动选择, 稳定优选, 狮城节点, 手动切换, 香港节点, 日本节点, 台湾节点, 普通-美国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Apple.png" }
-  - {name: 哔哩哔哩, type: select, proxies: [DIRECT, 香港节点, 台湾节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/bilibili.png" }
+  - {name: 手动切换, type: select, include-all: true, icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Static.png" }
+  - {name: 全球加速, type: select, proxies: [稳定优选, 自动选择, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Global.png" }
+  - {name: 苹果服务, type: select, proxies: [DIRECT], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Apple.png" }
+  - {name: 哔哩哔哩, type: select, proxies: [DIRECT], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/bilibili.png" }
   - {name: Emby服务, type: select, proxies: [自动选择, 稳定优选, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Emby.png" }
-  - {name: Spotify, type: select, proxies: [自动选择, 稳定优选, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Spotify.png" }
-  - {name: OpenAi,   type: select, proxies: [手动切换, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 普通-美国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/OpenAI.png" }
+  - {name: Spotify, type: select, proxies: [自动选择, 稳定优选, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Spotify.png" }
+  - {name: OpenAi,   type: select, proxies: [普通-美国节点, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 手动切换], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/OpenAI.png" }
   - {name: Gemini,   type: select, proxies: [手动切换, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 普通-美国节点], icon: "https://fastly.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/gemini-color.png" }
   - {name: Claude,   type: select, proxies: [手动切换, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 普通-美国节点], icon: "https://fastly.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/claude-color.png" }
-  - {name: Copilot,  type: select, proxies: [手动切换, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 普通-美国节点], icon: "https://fastly.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/copilot-color.png" }
+  - {name: Copilot,  type: select, proxies: [普通-美国节点, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 手动切换], icon: "https://fastly.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/copilot-color.png" }
   - {name: 国际媒体, type: select, proxies: [自动选择, 稳定优选, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Streaming.png" }
   - {name: 谷歌服务, type: select, proxies: [自动选择, 稳定优选, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Google.png" }
   - {name: 电报消息, type: select, proxies: [自动选择, 稳定优选, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Telegram.png" }
@@ -135,7 +116,6 @@ proxy-groups:
   - {name: 台湾节点, type: url-test, include-all: true, interval: 600, tolerance: 50,  filter: "台|湾|TW|(?i)Taiwan", exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/TW.png" }
   - {name: 狮城节点, type: url-test, include-all: true, interval: 300, tolerance: 50, filter: "新|坡|SG|(?i)Singapore", exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/SG.png" }
   - {name: 德国节点, type: url-test, include-all: true, interval: 600, tolerance: 50,  filter: "德|DE|(?i)Germany", exclude-filter: '(?i)^\[老狗机场\]', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/DE.png" }
-  - {name: 其他节点, type: url-test, include-all: true, interval: 600, tolerance: 50, exclude-filter: '(?i:^\[老狗机场\])|美|US|(?i:States|American)|港|HK|(?i:Hong)|日|东京|JP|(?i:Japan)|台|湾|TW|(?i:Taiwan)|德|DE|(?i:Germany)|新|坡|SG|(?i:Singapore)', icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Global.png" }
 # 分流规则 
 rule-providers:
   AdBlock:     {behavior: domain,    interval: 86400, format: text, type: http, url: "https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules_domainset.txt" ,                                           path: ./ruleset/anti-ad-clash.txt, proxy: 全球加速 }
@@ -188,8 +168,6 @@ rules:
   - IP-CIDR6,fd7a:115c:a1e0::/48,DIRECT,no-resolve
   - DOMAIN-SUFFIX,owto.de,DIRECT
   - DOMAIN-SUFFIX,tccsys.ad,DIRECT
-  - DOMAIN,EC2PRDDYNWBVM01.tccsys.ad,DIRECT
-  - DOMAIN,tpd.tccsys.ad,DIRECT
   - IP-CIDR,172.30.0.0/16,DIRECT,no-resolve
   - IP-CIDR,139.217.229.218/32,DIRECT,no-resolve
   # Google & Antigravity 核心接口（强制绑定 Gemini 策略组，锁定 SG/US 节点，规避 HK 节点 403 地区限制）
@@ -203,10 +181,6 @@ rules:
   - DOMAIN-KEYWORD,cloudcode,Gemini
   - DOMAIN-KEYWORD,antigravity,Gemini
   - DOMAIN,firebaselogging-pa.googleapis.com,Gemini
-  - DOMAIN-SUFFIX,googleapis.com,谷歌服务
-  - DOMAIN-SUFFIX,googleusercontent.com,谷歌服务
-  - DOMAIN-SUFFIX,google.com,谷歌服务
-  - DOMAIN-SUFFIX,gstatic.com,谷歌服务
   - DOMAIN-SUFFIX,baidu.com,DIRECT
   - DOMAIN-SUFFIX,tencent.com,DIRECT
   - DOMAIN-SUFFIX,edu.cn,DIRECT
@@ -244,7 +218,7 @@ rules:
   - DOMAIN-SUFFIX,graph.microsoft.com,稳定优选
   - RULE-SET,AdBlock,AdBlock
   - RULE-SET,AdobeActivation,AdBlock
-  - RULE-SET,Adobe,AdBlock
+  - RULE-SET,Adobe,全球加速
   - RULE-SET,OpenAi,OpenAi
   - RULE-SET,Gemini,Gemini
   - RULE-SET,Claude,Claude
@@ -252,16 +226,20 @@ rules:
   - RULE-SET,Emby,Emby服务
   - RULE-SET,Spotify,Spotify
   - RULE-SET,BiliBili,哔哩哔哩
-  - RULE-SET,Bahamut,哔哩哔哩
+  - RULE-SET,Bahamut,台湾节点
   - RULE-SET,GlobalMedia,国际媒体
   - RULE-SET,Apple,苹果服务
   - RULE-SET,Github,全球加速
   - RULE-SET,OneDrive,全球加速
   - RULE-SET,Microsoft,全球加速
   - RULE-SET,Ai,全球加速
+  - DOMAIN-SUFFIX,googleapis.com,谷歌服务
+  - DOMAIN-SUFFIX,googleusercontent.com,谷歌服务
+  - DOMAIN-SUFFIX,google.com,谷歌服务
+  - DOMAIN-SUFFIX,gstatic.com,谷歌服务
   - RULE-SET,Google,谷歌服务
   - RULE-SET,Telegram,电报消息
-  - RULE-SET,Twitter,全球加速
+  - RULE-SET,Twitter,推特服务
   - RULE-SET,Game,游戏平台
   - RULE-SET,ProxyLite,全球加速
   - RULE-SET,ChinaIP,DIRECT,no-resolve
