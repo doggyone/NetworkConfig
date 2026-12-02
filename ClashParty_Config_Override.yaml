@@ -235,12 +235,12 @@ rules:
   - RULE-SET,Github,全球加速
   - RULE-SET,OneDrive,全球加速
   - RULE-SET,Microsoft,全球加速
-  - RULE-SET,Ai,全球加速
   - DOMAIN-SUFFIX,googleapis.com,谷歌服务
   - DOMAIN-SUFFIX,googleusercontent.com,谷歌服务
   - DOMAIN-SUFFIX,google.com,谷歌服务
   - DOMAIN-SUFFIX,gstatic.com,谷歌服务
   - RULE-SET,Google,谷歌服务
+  - RULE-SET,Ai,全球加速
   - RULE-SET,Telegram,电报消息
   - RULE-SET,Twitter,推特服务
   - RULE-SET,Game,游戏平台
