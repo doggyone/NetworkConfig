@@ -179,6 +179,7 @@ rules:
   - DOMAIN,cloudcode-pa.googleapis.com,Gemini
   - DOMAIN,generativelanguage.googleapis.com,Gemini
   - DOMAIN,update.googleapis.com,Gemini
+  - DOMAIN,play.googleapis.com,Gemini
   - DOMAIN-SUFFIX,gemini.gstatic.com,Gemini
   - DOMAIN-KEYWORD,cloudcode,Gemini
   - DOMAIN-KEYWORD,antigravity,Gemini
