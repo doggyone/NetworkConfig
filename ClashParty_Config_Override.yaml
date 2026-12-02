@@ -178,6 +178,8 @@ rules:
   - DOMAIN,daily-cloudcode-pa.googleapis.com,Gemini
   - DOMAIN,cloudcode-pa.googleapis.com,Gemini
   - DOMAIN,generativelanguage.googleapis.com,Gemini
+  - DOMAIN,update.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,gemini.gstatic.com,Gemini
   - DOMAIN-KEYWORD,cloudcode,Gemini
   - DOMAIN-KEYWORD,antigravity,Gemini
   - DOMAIN,firebaselogging-pa.googleapis.com,Gemini
