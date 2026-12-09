@@ -99,7 +99,7 @@ proxy-groups:
   - {name: Claude,   type: select, proxies: [老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 手动切换], icon: "https://fastly.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/claude-color.png" }
   - {name: Copilot,  type: select, proxies: [普通-美国节点, 老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 手动切换], icon: "https://fastly.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/copilot-color.png" }
   - {name: 国际媒体, type: select, proxies: [自动选择, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Streaming.png" }
-  - {name: 谷歌服务, type: select, proxies: [自动选择, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Google.png" }
+  - {name: 谷歌服务, type: select, proxies: [老狗机场-美国-经济, 老狗机场-日本-优选, 老狗机场-美国-精品, 自动选择, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Google.png" }
   - {name: 电报消息, type: select, proxies: [自动选择, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Telegram.png" }
   - {name: 推特服务, type: select, proxies: [自动选择, 狮城节点, 手动切换, DIRECT, 香港节点, 日本节点, 台湾节点, 普通-美国节点, 德国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/Twitter.png" }
   - {name: 游戏平台, type: select, proxies: [DIRECT, 自动选择, 狮城节点, 手动切换, 香港节点, 日本节点, 台湾节点, 普通-美国节点], icon: "https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/GAME.png" }
